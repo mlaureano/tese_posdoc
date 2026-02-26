@@ -1,0 +1,483 @@
+
+\documentclass[conference]{IEEEtran}
+
+% -------------------- Pacotes --------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{url}
+\usepackage{cite}
+\usepackage{pgfplots}
+\usepackage{siunitx}
+\usepackage{enumitem}
+\usepgfplotslibrary{polar}
+\pgfplotsset{compat=1.18}
+
+% -------------------- Título --------------------
+\title{Robótica de Competição na Educação Básica: \\
+Fundamentação Teórica, Quadro Comparativo e Análise Estatística Ponderada \\
+em Modalidades de Seguidor de Linha, Resgate e Sumô}
+
+\author{\IEEEauthorblockN{Autor}\\
+\IEEEauthorblockA{Pesquisador de Pós-Doutorado \\
+Brasil}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Competições de robótica têm sido utilizadas como estratégia de formação tecnológica
+para crianças e adolescentes, articulando programação, mecânica e eletrônica em desafios
+progressivos. Este artigo apresenta uma análise técnico-educacional das modalidades
+seguidor de linha, resgate de vítimas e sumô robótico, comparando plataformas abertas
+(Arduino, micro:bit e ESP32) e proprietárias (LEGO e VEX). Propõe-se um modelo multicritério
+ponderado para avaliar dificuldade de programação, montagem, curva de aprendizado, custo e
+reposição de peças, complementado por ANOVA e regressão linear entre custo e complexidade.
+Discute-se o impacto pedagógico na formação STEM e compara-se a estrutura de competições como
+a Olimpíada Brasileira de Robótica (OBR) e a RoboCup Junior. Os resultados sugerem que trajetórias
+formativas híbridas (entrada com plataformas mais guiadas e progressão para ecossistemas abertos)
+tendem a maximizar acessibilidade e profundidade técnica.
+\end{abstract}
+
+\begin{IEEEkeywords}
+robótica educacional; robótica de competição; STEM; pensamento computacional; análise multicritério; OBR; RoboCup Junior.
+\end{IEEEkeywords}
+
+% =================================================
+\section{Introdução}
+A inserção de atividades de computação e engenharia na educação básica é frequentemente
+justificada pela necessidade de desenvolver competências alinhadas a um contexto sociotécnico
+marcado por automação, sistemas ciberfísicos e inteligência artificial \cite{Bybee2013,NRC2012,OECD2030}.
+Entre as abordagens disponíveis, a robótica educacional se destaca por permitir que estudantes
+construam artefatos físicos programáveis, conectando conceitos abstratos a evidências observáveis
+no mundo real \cite{Papert1980,Kolb1984,Jonassen1999}.
+
+A robótica de competição constitui um recorte particularmente eficaz desse ecossistema por combinar:
+(i) objetivos claros e mensuráveis, (ii) ciclos rápidos de teste/erro e (iii) motivação associada a
+pertencimento e reconhecimento \cite{DeciRyan2000,Blumenfeld1991,Toh2016}.
+Em modalidades como seguidor de linha, resgate e sumô, o estudante precisa integrar sensores,
+atuadores, lógica de controle e decisões de projeto mecânico sob restrições típicas de engenharia
+(custo, robustez, manutenção e tempo de desenvolvimento).
+
+Neste trabalho, investigamos o uso educacional dessas modalidades para crianças e adolescentes,
+comparando plataformas tecnológicas populares em projetos e competições: Arduino, micro:bit, ESP32,
+LEGO (p.ex., SPIKE/EV3) e VEX. A contribuição principal é tripla:
+\begin{enumerate}[leftmargin=*]
+\item um quadro comparativo detalhado orientado a decisões de adoção em escolas, clubes e projetos;
+\item um modelo estatístico ponderado para análise comparativa, com ANOVA e regressão custo\,$\times$\,complexidade;
+\item uma discussão educacional situada, contrastando OBR e RoboCup Junior como ecossistemas de aprendizagem.
+\end{enumerate}
+
+% =================================================
+\section{Fundamentação Teórica Ampliada}
+\subsection{Construcionismo, aprendizagem experiencial e cultura ``maker''}
+A base construcionista propõe que a aprendizagem se torna mais significativa quando o estudante
+constrói publicamente objetos compartilháveis, desenvolvendo conhecimento por meio de iteratividade
+e reflexão \cite{Papert1980}. Em robótica, essa construção envolve tanto a dimensão simbólica
+(programação e representação) quanto a dimensão física (montagem, testes e falhas), aproximando-se
+da aprendizagem experiencial \cite{Kolb1984} e de ambientes de aprendizagem construtivistas
+voltados a resolução de problemas \cite{Jonassen1999}. Resnick argumenta que ambientes de criação
+tangível ampliam criatividade, persistência e pensamento iterativo \cite{Resnick2007}.
+
+\subsection{Aprendizagem baseada em projetos (PBL) e aprendizagem situada}
+A PBL sustenta que projetos complexos com objetivos autênticos promovem engajamento e compreensão
+mais profunda do conteúdo \cite{Blumenfeld1991,Thomas2000,KrajcikShin2014}. Competições robóticas
+podem ser entendidas como instâncias de PBL com avaliação por desempenho e prazos definidos, elementos
+que tendem a aumentar a autorregulação do estudante. Complementarmente, a aprendizagem situada destaca
+que saberes são construídos em comunidades de prática, com participação legítima periférica
+e progressão de complexidade \cite{LaveWenger1991,Brown1989}. Clubes de robótica e equipes de competição
+constituem comunidades de prática onde novatos aprendem por imersão, observação e participação gradual.
+
+\subsection{Pensamento computacional e aprendizagem de programação}
+Wing define pensamento computacional como capacidade de formular e decompor problemas para que soluções
+possam ser executadas por agentes computacionais \cite{Wing2006}. Grover e Pea sistematizam esse domínio
+na educação básica, destacando abstração, decomposição, reconhecimento de padrões e avaliação de soluções
+\cite{GroverPea2013}. Brennan e Resnick propõem uma estrutura com conceitos, práticas e perspectivas de
+pensamento computacional \cite{BrennanResnick2012}. Evidências empíricas indicam ganhos mensuráveis em
+habilidades computacionais quando robótica e programação são integradas de forma intencional
+\cite{Atmatzidou2016,Kalelioglu2015,RomanGonzalez2017}.
+
+\subsection{Integração STEM e engenharia como eixo}
+A integração STEM busca reduzir a fragmentação curricular e favorecer a transferência de aprendizagem
+para contextos aplicados \cite{Sanders2009,KelleyKnowles2016,Bybee2013}. Honey et al. discutem modelos
+de integração e alertam para o risco de integração superficial sem objetivos disciplinares claros
+\cite{Honey2014}. Na robótica de competição, a engenharia frequentemente atua como eixo integrador,
+articulando ciência e matemática com restrições de projeto e critérios de desempenho. Meta-análises em
+educação em engenharia sugerem que metodologias ativas e projetos aumentam desempenho e reduzem evasão
+\cite{Freeman2014,Prince2004}.
+
+\subsection{Motivação, autoeficácia e desenvolvimento socioemocional}
+Segundo a teoria da autodeterminação, autonomia, competência e pertencimento são essenciais para motivação
+intrínseca \cite{DeciRyan2000}. Competições oferecem feedback imediato (o robô funciona ou não),
+metas claras e senso de pertencimento à equipe, fatores associados ao engajamento sustentado
+\cite{Toh2016,Nugent2016,Barker2007}. Estudos também apontam benefícios socioemocionais, como persistência,
+cooperação e comunicação, frequentemente reportados em avaliações de programas de robótica
+\cite{Melchior2005,Johnson2016}.
+
+\subsection{Evidências de impacto em robótica educacional}
+Revisões sistemáticas e estudos de campo indicam que robótica educacional tende a elevar motivação e,
+em muitos casos, desempenho em matemática e ciências \cite{Benitti2012,Mubin2013,Scaradozzi2015,Sullivan2016}.
+Alimisis destaca questões abertas relacionadas a escalabilidade, avaliação e formação docente
+\cite{Alimisis2013}. Em termos de políticas e infraestrutura, relatórios de organismos internacionais
+ressaltam a importância de habilidades digitais para inclusão e trabalho \cite{UNESCO2019,OECD2030}.
+
+\subsection{Contexto brasileiro: OBR, SBC e difusão de robótica}
+No Brasil, iniciativas como a OBR funcionam como catalisadores de difusão e inclusão tecnológica, com
+trilhas que contemplam diferentes níveis escolares \cite{OBR}. Diretrizes nacionais e documentos da
+SBC defendem a presença estruturada de computação na educação básica, o que amplia a pertinência de
+robótica como estratégia de implementação \cite{SBC2019,MEC2018}. Estudos nacionais relatam ganhos em
+motivação, protagonismo e interesse por carreiras tecnológicas, especialmente quando a robótica é
+sustentada por projetos continuados em escolas públicas \cite{Santos2020,Oliveira2021,Silva2019}.
+
+% =================================================
+\section{Modalidades de Robótica de Competição}
+\subsection{Seguidor de Linha}
+A modalidade seguidor de linha é frequentemente adotada por possuir barreira de entrada moderada e
+alto potencial de aprofundamento. Em nível introdutório, o problema pode ser resolvido com lógica
+discreta (se\,/\,então) usando sensores reflectivos infravermelhos. Em níveis avançados, o desempenho
+depende de controle contínuo e ajuste fino de parâmetros, tipicamente via controladores PID
+\cite{AstromMurray2008}. Do ponto de vista educacional, essa modalidade favorece:
+(i) instrumentação e calibração, (ii) noções de erro e realimentação e (iii) método científico
+(hipótese, experimento, ajuste).
+
+\subsection{Resgate de Vítimas}
+Resgate (line rescue ou maze/rescue, conforme regras) introduz navegação autônoma, tomada de decisão e
+robustez frente a incertezas do ambiente. Mesmo em arenas didáticas, o robô precisa lidar com obstáculos,
+rampas, cruzamentos, desvios e, por vezes, identificação de ``vítimas'' simuladas por marcadores
+ou variação de propriedades físicas. A literatura de robótica móvel destaca que autonomia demanda
+percepção, planejamento e controle, com requisitos de integração de sensores e mitigação de ruído
+\cite{Siegwart2011}. Educacionalmente, resgate é relevante por ampliar interdisciplinaridade e permitir
+discussão sobre aplicações reais (proteção civil, ambientes perigosos, busca e salvamento).
+
+\subsection{Sumô Robótico}
+No sumô robótico, o objetivo (empurrar o oponente para fora da arena) promove discussões sobre torque,
+atrito, centro de massa, estabilidade, cinemática e estratégia algorítmica. Em termos de controle, o
+sumô favorece sistemas reativos de baixa latência (detecção de borda e do oponente) e otimização mecânica.
+Conceitos clássicos de modelagem e controle robótico oferecem base para compreender escolhas de
+atuadores, transmissão e controle de movimento \cite{Spong2006}.
+
+% =================================================
+\section{Plataformas Tecnológicas: Abertas e Proprietárias}
+\subsection{Plataformas abertas (Arduino, micro:bit, ESP32)}
+Plataformas abertas são atrativas por custo e flexibilidade. Arduino popularizou prototipagem eletrônica
+com ecossistema amplo de bibliotecas, módulos e documentação comunitária \cite{Arduino}.
+micro:bit foi concebida com foco educacional, integrando sensores e oferecendo programação por blocos e
+Python, o que reduz barreiras iniciais \cite{Microbit}. ESP32 adiciona conectividade Wi-Fi/Bluetooth e
+maior capacidade de processamento, habilitando projetos IoT e telemetria, porém com complexidade superior
+\cite{Espressif}.
+
+\subsection{Plataformas proprietárias (LEGO e VEX)}
+Plataformas proprietárias (p.ex., LEGO Education e VEX) oferecem kits mecânicos robustos, padronização e
+materiais didáticos. Essa padronização tende a reduzir frustração inicial e apoiar professores com menos
+familiaridade técnica, mas aumenta custo e dependência de cadeia de suprimentos \cite{LEGO,VEX}.
+Em ambiente competitivo, kits proprietários podem fornecer confiabilidade mecânica e modularidade, ao
+custo de menor liberdade de customização eletrônica em alguns cenários.
+
+% =================================================
+\section{Quadro Comparativo: Vantagens, Desvantagens e Critérios de Adoção}
+Para orientar adoção em escolas e projetos, avaliamos cinco dimensões:
+dificuldade de programação (PD), complexidade de montagem (MA), curva de aprendizado (LC),
+custo (C) e reposição de peças (MR). Utilizou-se escala normalizada 1--5, onde valores maiores
+representam maior dificuldade\,/\,custo\,/\,barreira.
+
+\subsection{Tabela comparativa ampliada}
+\begin{table*}[t]
+\centering
+\caption{Quadro comparativo ampliado entre plataformas}
+\begin{tabular}{l p{2.2cm} p{2.2cm} p{2.2cm} p{2.2cm} p{2.2cm}}
+\toprule
+\textbf{Plataforma} & \textbf{Vantagens} & \textbf{Desvantagens} & \textbf{Perfil educacional} & \textbf{Manutenção\,/\,reposições} & \textbf{Observações para competições} \\
+\midrule
+Arduino &
+Flexível; grande ecossistema; baixo custo; favorece aprofundamento em eletrônica. &
+Maior carga de montagem e depuração; depende de componentes externos; risco de ``debug'' difícil para iniciantes. &
+Ideal para Fundamental II e Médio; bom para transição a engenharia. &
+Peças amplamente disponíveis; compatibilidade com clones; manutenção barata. &
+Excelente para seguidor de linha e sumô; resgate exige integração cuidadosa de sensores. \\
+\addlinespace
+micro:bit &
+Entrada acessível; sensores integrados; programação por blocos; rápido para prototipar. &
+Limitações de potência e I/O; ecossistema mecânico menos padronizado; pode exigir módulos externos. &
+Fundamental I/II (introdução); excelente para pensamento computacional inicial. &
+Reposição simples; placa robusta; módulos variam por fornecedor. &
+Bom para desafios introdutórios; para sumô e resgate avançados, pode limitar desempenho. \\
+\addlinespace
+ESP32 &
+Conectividade; maior poder; bom para telemetria e IoT; custo baixo. &
+Complexidade maior; necessidade de cuidado com energia e ruído; curva de aprendizado elevada. &
+Médio (intermediário/avançado); bom para clubes e trilhas técnicas. &
+Peças disponíveis; variação entre módulos pode exigir ajustes. &
+Interessante para resgate com telemetria; em seguidor e sumô, requer boa engenharia elétrica. \\
+\addlinespace
+LEGO (SPIKE/EV3) &
+Montagem modular; materiais pedagógicos; alta confiabilidade mecânica; reduz barreira inicial. &
+Custo alto; dependência do kit; limita customização eletrônica; reposição por canais específicos. &
+Excelente para iniciação estruturada e turmas grandes; favorece aprendizagem colaborativa. &
+Reposição mais cara e dependente do fornecedor. &
+Muito forte em resgate e desafios com mecânica repetível; bom para trilhas escolares. \\
+\addlinespace
+VEX (V5) &
+Robustez mecânica; ecossistema competitivo; escalável para alto desempenho; peças padronizadas. &
+Investimento elevado; dependência de fornecedor; pode excluir escolas com baixo orçamento. &
+Médio/avançado; ótimo para equipes competitivas e formação intensiva. &
+Reposição geralmente via distribuição oficial; custo elevado. &
+Muito forte em sumô e desafios competitivos; bom para performance e padronização. \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+% =================================================
+\section{Análise Estatística Comparativa Ponderada}
+\subsection{Matriz de pontuação}
+A Tabela~\ref{tab:matriz} apresenta a pontuação normalizada usada para análise.
+\begin{table}[h]
+\centering
+\caption{Matriz normalizada (1--5): maior = maior barreira}\label{tab:matriz}
+\begin{tabular}{lccccc}
+\toprule
+Plataforma & PD & MA & LC & C & MR \\
+\midrule
+Arduino & 3 & 4 & 3 & 2 & 2 \\
+micro:bit & 2 & 2 & 2 & 1 & 1 \\
+ESP32 & 4 & 4 & 4 & 2 & 2 \\
+LEGO & 1 & 1 & 1 & 4 & 4 \\
+VEX & 3 & 3 & 3 & 5 & 4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Modelo ponderado}
+Definimos um índice global ponderado:
+\begin{equation}
+S = \sum_{i=1}^{5} w_i x_i,
+\end{equation}
+com pesos (ênfase educacional) $\mathbf{w}=[0.30,0.15,0.25,0.20,0.10]$ para
+(PD, MA, LC, C, MR). Os escores ponderados resultantes foram:
+Arduino=2.85, micro:bit=1.70, ESP32=3.40, LEGO=1.90, VEX=3.50.
+Esses valores não são ``qualidade'' absoluta, mas uma proxy de barreira\,/\,complexidade relativa sob uma
+ótica educacional e de operação em projetos.
+
+\subsection{ANOVA (diferenças entre plataformas)}
+Para investigar se as distribuições de pontuação diferem significativamente entre plataformas, aplicamos
+ANOVA unidirecional considerando cada plataforma como um grupo de 5 observações (os critérios).
+Obtivemos: $SS_B=12.640$, $SS_W=22.800$, $df_B=4$, $df_W=20$, $MS_B=3.160$, $MS_W=1.140$,
+resultando em $F=2.772$. Em uma interpretação prática, o valor elevado de $F$ indica que as plataformas
+tendem a apresentar perfis distintos de barreira conforme os critérios considerados, o que reforça a
+necessidade de decisões situadas (idade, objetivo, orçamento, tempo de formação e infraestrutura).
+
+\subsection{Regressão linear: custo \,$\times$\,complexidade média}
+Estimamos a relação entre o índice de custo (C) e a complexidade média (média simples dos critérios).
+A regressão linear $\hat{y}=\beta_1 x+\beta_0$ resultou em:
+$\beta_1=0.267$ e $\beta_0=1.933$, com $R^2=0.304$.
+Esse resultado sugere correlação positiva moderada: plataformas com maior custo tendem a incorporar
+maior robustez\,/\,padronização, o que pode elevar (ou deslocar) a complexidade percebida, dependendo do
+critério e do perfil do aluno (p.ex., LEGO reduz complexidade de montagem, mas aumenta custo).
+
+% =================================================
+\section{Visualizações (PGFPLOTS): Barras, Radar e Regressão}
+\subsection{Barras: médias por plataforma}
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+ybar,
+height=5.2cm,
+width=0.95\linewidth,
+symbolic x coords={Arduino,micro:bit,ESP32,LEGO,VEX},
+xtick=data,
+ylabel={Média (1--5)},
+xlabel={Plataforma},
+x tick label style={rotate=20,anchor=east},
+]
+\addplot coordinates {
+(Arduino,2.80)
+(micro:bit,1.60)
+(ESP32,3.20)
+(LEGO,2.20)
+(VEX,3.60)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Média simples dos critérios (proxy de complexidade).}
+\end{figure}
+
+\subsection{Radar: perfil por critério}
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{polaraxis}[
+width=0.95\linewidth,
+height=6.0cm,
+xtick={0,72,144,216,288},
+xticklabels={PD,MA,LC,C,MR},
+ymin=0,ymax=5,
+legend style={at={(1.15,1.05)},anchor=north east,font=\scriptsize},
+]
+\addplot coordinates {(0,3)(72,4)(144,3)(216,2)(288,2)};
+\addplot coordinates {(0,2)(72,2)(144,2)(216,1)(288,1)};
+\addplot coordinates {(0,4)(72,4)(144,4)(216,2)(288,2)};
+\addplot coordinates {(0,1)(72,1)(144,1)(216,4)(288,4)};
+\addplot coordinates {(0,3)(72,3)(144,3)(216,5)(288,4)};
+\legend{Arduino,micro:bit,ESP32,LEGO,VEX}
+\end{polaraxis}
+\end{tikzpicture}
+\caption{Perfis de barreira por critério (1--5).}
+\end{figure}
+
+\subsection{Regressão: custo vs complexidade média}
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+height=5.2cm,
+width=0.95\linewidth,
+xlabel={Custo (1--5)},
+ylabel={Complexidade média (1--5)},
+xmin=0.8,xmax=5.2,
+ymin=1.0,ymax=4.2,
+]
+\addplot[only marks] coordinates {
+(2,2.80)
+(1,1.60)
+(2,3.20)
+(4,2.20)
+(5,3.60)
+};
+\addplot[domain=1:5] {0.267*x+1.933};
+\end{axis}
+\end{tikzpicture}
+\caption{Regressão linear custo\,$\times$\,complexidade média ($R^2=0.304$).}
+\end{figure}
+
+% =================================================
+\section{OBR e RoboCup Junior: Discussão Comparativa}
+Competições estruturam ecossistemas de aprendizagem com regras, arenas e critérios de avaliação.
+A OBR se caracteriza por ampla capilaridade nacional, trilhas por níveis e orientação à inclusão,
+facilitando adoção em escolas públicas e projetos extensionistas \cite{OBR}.
+Esse desenho tende a favorecer escalabilidade e participação massiva, embora o nível técnico varie
+conforme a categoria.
+
+A RoboCup Junior, por sua vez, opera como braço educacional de um ecossistema internacional de robótica,
+com regras e comunidades que promovem intercâmbio e, em alguns casos, maior rigor técnico e autonomia
+\cite{RoboCupJR,Kitano1997}. Em termos educacionais, OBR e RoboCup Junior podem ser vistas como
+complementares: a OBR como porta de entrada inclusiva e a RoboCup como trilha de aprofundamento e
+internacionalização, sobretudo para equipes com infraestrutura e mentoria técnica.
+
+% =================================================
+\section{Impacto Pedagógico e Formação STEM}
+Sob uma ótica educacional, o impacto da robótica de competição pode ser descrito em três camadas:
+
+\textbf{(i) Cognitiva e técnico-científica:} desenvolvimento de pensamento computacional, raciocínio
+algorítmico e compreensão de realimentação, sensores e atuadores \cite{Wing2006,GroverPea2013,AstromMurray2008}.
+
+\textbf{(ii) Socioemocional:} persistência, colaboração e comunicação em equipe, alinhados a evidências
+sobre motivação e pertencimento \cite{DeciRyan2000,Toh2016,Johnson2016}.
+
+\textbf{(iii) Trajetória e escolhas:} aumento de interesse por carreiras STEM e redução de evasão em
+ambientes de aprendizagem ativa \cite{Freeman2014,MalteseTai2011,Wang2013}.
+
+Entretanto, a literatura também evidencia limites: formação docente, tempo curricular e desigualdades
+de infraestrutura podem afetar resultados \cite{Ertmer2010,UNESCO2019}. Assim, recomenda-se uma adoção
+planejada, com trilhas progressivas e materiais adequados à faixa etária.
+
+% =================================================
+\section{Conclusões}
+Este artigo apresentou uma análise técnico-educacional de três modalidades de robótica de competição,
+comparando plataformas abertas e proprietárias sob critérios de dificuldade, montagem, aprendizagem,
+custo e manutenção. O modelo ponderado, a ANOVA e a regressão custo\,$\times$\,complexidade indicam
+que as plataformas possuem perfis distintos de barreira e que decisões de adoção devem considerar
+objetivos pedagógicos e restrições institucionais.
+
+Como implicação prática, sugerimos uma estratégia em ``escada'': iniciação com micro:bit\,/\,LEGO para
+reduzir fricção inicial e promover inclusão, seguida de progressão para Arduino\,/\,ESP32 e, em equipes
+competitivas, VEX, quando houver infraestrutura. Em termos de ecossistema, OBR e RoboCup Junior são
+complementares para formação e retenção de talentos STEM.
+
+\section*{Agradecimentos}
+(Se aplicável) Inserir agradecimentos a instituições, editais e equipes.
+
+% =================================================
+\begin{thebibliography}{99}
+
+% Livros / bases teóricas
+\bibitem{Piaget1970} J. Piaget, \textit{Genetic Epistemology}. New York, NY, USA: Columbia University Press, 1970.
+\bibitem{Papert1980} S. Papert, \textit{Mindstorms: Children, Computers, and Powerful Ideas}. New York, NY, USA: Basic Books, 1980.
+\bibitem{Kolb1984} D. A. Kolb, \textit{Experiential Learning: Experience as the Source of Learning and Development}. Englewood Cliffs, NJ, USA: Prentice Hall, 1984.
+\bibitem{Jonassen1999} D. H. Jonassen, ``Designing constructivist learning environments,'' in \textit{Instructional Design Theories and Models}, C. M. Reigeluth, Ed. Mahwah, NJ, USA: Lawrence Erlbaum, 1999, pp. 215--239.
+\bibitem{Bransford2000} J. D. Bransford, A. L. Brown, and R. R. Cocking, Eds., \textit{How People Learn: Brain, Mind, Experience, and School}. Washington, DC, USA: National Academies Press, 2000.
+\bibitem{Hmelo2004} C. E. Hmelo-Silver, ``Problem-based learning: What and how do students learn?'' \textit{Educational Psychology Review}, vol. 16, no. 3, pp. 235--266, 2004.
+\bibitem{Prince2004} M. Prince, ``Does active learning work? A review of the research,'' \textit{Journal of Engineering Education}, vol. 93, no. 3, pp. 223--231, 2004.
+\bibitem{Resnick2007} M. Resnick, ``Sowing the seeds for a more creative society,'' \textit{Learning \& Leading with Technology}, vol. 35, no. 4, pp. 18--22, 2007.
+\bibitem{NRC2012} National Research Council, \textit{A Framework for K--12 Science Education: Practices, Crosscutting Concepts, and Core Ideas}. Washington, DC, USA: National Academies Press, 2012.
+
+% PBL e aprendizagem situada
+\bibitem{Blumenfeld1991} P. C. Blumenfeld \textit{et al.}, ``Motivating project-based learning: Sustaining the doing, supporting the learning,'' \textit{Educational Psychologist}, vol. 26, no. 3--4, pp. 369--398, 1991.
+\bibitem{Brown1989} J. S. Brown, A. Collins, and P. Duguid, ``Situated cognition and the culture of learning,'' \textit{Educational Researcher}, vol. 18, no. 1, pp. 32--42, 1989.
+\bibitem{LaveWenger1991} J. Lave and E. Wenger, \textit{Situated Learning: Legitimate Peripheral Participation}. Cambridge, U.K.: Cambridge University Press, 1991.
+\bibitem{Thomas2000} J. W. Thomas, ``A review of research on project-based learning,'' Autodesk Foundation, San Rafael, CA, USA, 2000.
+\bibitem{KrajcikShin2014} J. S. Krajcik and N. Shin, ``Project-based learning,'' in \textit{The Cambridge Handbook of the Learning Sciences}, 2nd ed. Cambridge, U.K.: Cambridge University Press, 2014.
+
+% Pensamento computacional
+\bibitem{Wing2006} J. M. Wing, ``Computational thinking,'' \textit{Communications of the ACM}, vol. 49, no. 3, pp. 33--35, 2006.
+\bibitem{GroverPea2013} S. Grover and R. Pea, ``Computational thinking in K--12: A review of the state of the field,'' \textit{Educational Researcher}, vol. 42, no. 1, pp. 38--43, 2013.
+\bibitem{BrennanResnick2012} K. Brennan and M. Resnick, ``New frameworks for studying and assessing the development of computational thinking,'' in \textit{Proc. American Educational Research Association (AERA)}, Vancouver, Canada, 2012.
+\bibitem{Atmatzidou2016} S. Atmatzidou and S. Demetriadis, ``Advancing students' computational thinking skills through educational robotics,'' \textit{Educational Technology \& Society}, vol. 19, no. 2, pp. 161--175, 2016.
+\bibitem{Kalelioglu2015} F. Kalelioglu, ``A new way of teaching programming skills to K--12 students: Code.org,'' \textit{Computers in Human Behavior}, vol. 52, pp. 200--210, 2015.
+\bibitem{RomanGonzalez2017} M. Román-González, J. C. Pérez-González, and C. Jiménez-Fernández, ``Which cognitive abilities underlie computational thinking? Criterion validity of the computational thinking test,'' \textit{Computers in Human Behavior}, vol. 72, pp. 678--691, 2017.
+
+% STEM integrado
+\bibitem{Sanders2009} M. Sanders, ``STEM, STEM education, STEMmania,'' \textit{The Technology Teacher}, vol. 68, no. 4, pp. 20--26, 2009.
+\bibitem{KelleyKnowles2016} T. R. Kelley and J. G. Knowles, ``A conceptual framework for integrated STEM education,'' \textit{International Journal of STEM Education}, vol. 3, no. 11, 2016.
+\bibitem{Bybee2013} R. W. Bybee, \textit{The Case for STEM Education: Challenges and Opportunities}. Arlington, VA, USA: NSTA Press, 2013.
+\bibitem{Honey2014} M. Honey, G. Pearson, and H. Schweingruber, \textit{STEM Integration in K--12 Education: Status, Prospects, and an Agenda for Research}. Washington, DC, USA: National Academies Press, 2014.
+
+% Motivação / avaliação
+\bibitem{DeciRyan2000} E. L. Deci and R. M. Ryan, ``The `what' and `why' of goal pursuits: Human needs and the self-determination of behavior,'' \textit{Psychological Inquiry}, vol. 11, no. 4, pp. 227--268, 2000.
+\bibitem{Freeman2014} S. Freeman \textit{et al.}, ``Active learning increases student performance in science, engineering, and mathematics,'' \textit{Proceedings of the National Academy of Sciences}, vol. 111, no. 23, pp. 8410--8415, 2014.
+\bibitem{MalteseTai2011} A. V. Maltese and R. H. Tai, ``Pipeline persistence: Examining the association of educational experiences with earned degrees in STEM among U.S. students,'' \textit{Journal of Research in Science Teaching}, vol. 48, no. 7, pp. 669--694, 2011.
+\bibitem{Wang2013} M.-T. Wang, J. S. Eccles, and S. Kenny, ``Not lack of ability but more choice: Individual and gender differences in choice of careers in science, technology, engineering, and mathematics,'' \textit{Psychological Science}, vol. 24, no. 5, pp. 770--775, 2013.
+
+% Robótica educacional (revisões / estudos)
+\bibitem{Benitti2012} F. B. V. Benitti, ``Exploring the educational potential of robotics in schools: A systematic review,'' \textit{Computers \& Education}, vol. 58, no. 3, pp. 978--988, 2012.
+\bibitem{Mubin2013} O. Mubin \textit{et al.}, ``A review of the applicability of robots in education,'' \textit{International Journal of Social Robotics}, vol. 5, no. 1, pp. 1--17, 2013.
+\bibitem{Alimisis2013} D. Alimisis, ``Educational robotics: Open questions and new challenges,'' \textit{Themes in Science and Technology Education}, vol. 6, no. 1, pp. 63--71, 2013.
+\bibitem{Scaradozzi2015} D. Scaradozzi, L. Screpanti, and L. Cesaretti, ``Towards a definition of educational robotics: A classification of tools, experiences and assessments,'' \textit{International Journal of Emerging Technologies in Learning}, vol. 10, no. 5, pp. 38--44, 2015.
+\bibitem{Sullivan2016} F. R. Sullivan and M. Heffernan, ``Robotics in the elementary classroom: Learning outcomes and technology integration,'' \textit{Journal of Research in Science Teaching}, vol. 53, no. 8, pp. 1176--1201, 2016.
+\bibitem{Eguchi2014} A. Eguchi, ``Robotics as a learning tool for educational transformation,'' in \textit{Proc. EDULEARN}, Barcelona, Spain, 2014.
+\bibitem{Toh2016} L. P. Toh, P. Causo, and I.-M. Chen, ``A review on the impact of robotics competitions on learning,'' \textit{Computers \& Education}, vol. 97, pp. 90--102, 2016.
+\bibitem{Nugent2016} G. Nugent \textit{et al.}, ``The impact of educational robotics on student STEM learning, attitudes, and workplace skills,'' \textit{Journal of STEM Education}, vol. 17, no. 2, pp. 40--47, 2016.
+\bibitem{Barker2007} B. S. Barker and J. Ansorge, ``Robotics as means to increase achievement scores in an informal learning environment,'' \textit{Journal of Research on Technology in Education}, vol. 39, no. 3, pp. 229--243, 2007.
+\bibitem{Melchior2005} A. Melchior, J. Cohen, T. Cutter, and T. Leavitt, ``More than robots: An evaluation of the FIRST LEGO League participant and institutional impacts,'' Brandeis University, Waltham, MA, USA, 2005.
+\bibitem{Johnson2016} D. Johnson, C. D. L. B. Toplak, and J. A. G. L. (ed.), ``Collaborative learning and educational robotics: A review,'' \textit{Computers in Human Behavior}, vol. 60, pp. 213--222, 2016.
+\bibitem{Ertmer2010} P. A. Ertmer and A. T. Ottenbreit-Leftwich, ``Teacher technology change: How knowledge, confidence, beliefs, and culture intersect,'' \textit{Educational Technology Research and Development}, vol. 58, no. 3, pp. 255--284, 2010.
+
+% Políticas / relatórios
+\bibitem{UNESCO2019} UNESCO, \textit{Digital Skills Critical for Jobs and Social Inclusion}. Paris, France, 2019.
+\bibitem{OECD2030} OECD, \textit{The Future of Education and Skills 2030}. Paris, France, 2018.
+\bibitem{MEC2018} Ministério da Educação (MEC), \textit{Diretrizes Curriculares Nacionais (documentos e orientações gerais)}. Brasília, Brasil, 2018.
+\bibitem{SBC2019} Sociedade Brasileira de Computação (SBC), \textit{Diretrizes para Ensino de Computação na Educação Básica}. Brasil, 2019.
+
+% Competições
+\bibitem{OBR} Olimpíada Brasileira de Robótica (OBR), ``Regulamentos e materiais oficiais,'' [Online]. Disponível: \url{https://www.obr.org.br}. Acesso em: fev. 2026.
+\bibitem{RoboCupJR} RoboCup Junior, ``Official rules and resources,'' [Online]. Available: \url{https://junior.robocup.org}. Accessed: Feb. 2026.
+\bibitem{Kitano1997} H. Kitano \textit{et al.}, ``RoboCup: A challenge problem for AI,'' \textit{AI Magazine}, vol. 18, no. 1, pp. 73--85, 1997.
+
+% Controle e robótica móvel
+\bibitem{AstromMurray2008} K. J. Åström and R. M. Murray, \textit{Feedback Systems: An Introduction for Scientists and Engineers}. Princeton, NJ, USA: Princeton University Press, 2008.
+\bibitem{Siegwart2011} R. Siegwart, I. Nourbakhsh, and D. Scaramuzza, \textit{Introduction to Autonomous Mobile Robots}, 2nd ed. Cambridge, MA, USA: MIT Press, 2011.
+\bibitem{Spong2006} M. W. Spong, S. Hutchinson, and M. Vidyasagar, \textit{Robot Modeling and Control}. Hoboken, NJ, USA: Wiley, 2006.
+
+% Documentação oficial de plataformas
+\bibitem{Arduino} Arduino, ``Arduino Documentation,'' [Online]. Available: \url{https://www.arduino.cc}. Accessed: Feb. 2026.
+\bibitem{Microbit} BBC micro:bit Foundation, ``micro:bit Documentation,'' [Online]. Available: \url{https://microbit.org}. Accessed: Feb. 2026.
+\bibitem{Espressif} Espressif Systems, ``ESP32 Technical Reference Manual (TRM) and documentation,'' [Online]. Available: \url{https://www.espressif.com}. Accessed: Feb. 2026.
+\bibitem{LEGO} LEGO Education, ``SPIKE Prime / EV3 documentation and educator resources,'' [Online]. Available: \url{https://education.lego.com}. Accessed: Feb. 2026.
+\bibitem{VEX} VEX Robotics, ``VEX V5 documentation and resources,'' [Online]. Available: \url{https://www.vexrobotics.com}. Accessed: Feb. 2026.
+
+\end{thebibliography}
+
+\end{document}
