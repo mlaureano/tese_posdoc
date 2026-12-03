@@ -1,0 +1,364 @@
+%%%% relatorio-posdoc.tex
+%% Relatório final de atividades do estágio de pós-doutorado
+%% Elaborado sobre o modelo UTFPR-Article (Luiz E. M. Lima, versão 1.9).
+%%
+%% Trechos em VERMELHO (comando \Conferir) são dados que precisam ser
+%% confirmados pelo autor antes da entrega. Para retirar o destaque depois de
+%% conferir, troque a definição de \Conferir mais abaixo por:
+%%   \newcommand{\Conferir}[1]{#1}
+%%
+%% Compilação: pdflatex -> biber -> pdflatex -> pdflatex
+
+\documentclass[%
+  a4paper,%
+  12pt,%
+  fleqn,%
+  english,%
+  brazilian,%
+]{article}
+
+\usepackage[%
+  SectNum   = On,%% Seções numeradas
+  DocLic    = None,%% Sem licença Creative Commons
+  AffilIcon = On,%
+  Source    = Left,%
+  Caption   = Center,%
+]{utfpr-article}
+
+%% Pasta das fotografias do relatório
+\graphicspath{{./Fotos/}{./Headers/}{./Logos/}{./SGDStamps/}}
+
+%% Destaque para informações a confirmar
+\newcommand{\Conferir}[1]{\textcolor{red}{#1}}
+
+%% Informações do documento
+\Title{%
+  Relatório final de atividades do estágio de pós-doutorado%
+}{%
+  Final report of postdoctoral activities%
+}
+\Author{1}{%
+  Name        = {Marcos Aurelio Pchek Laureano},%
+  Email       = {marcos.laureano@ifpr.edu.br},%
+  Affiliation = {Instituto Federal do Paraná, Campus Pinhais, Pinhais, Paraná, Brasil},%
+  %Role        = {Pesquisador de pós-doutorado no NAPI Robótica},%
+}
+\Authors{M.~A.~P.~Laureano}
+\InstitutionInfo{%
+  Campus     = {Curitiba},%
+  Department = {Programa de Pós-Graduação em Engenharia Elétrica e Informática Industrial},%
+}
+
+%% Palavras-chave
+\Keyword{1}{robótica educacional}{educational robotics}
+\Keyword{2}{formação de professores}{teacher training}
+\Keyword{3}{kits de baixo custo}{low-cost kits}
+\Keyword{4}{divulgação científica}{science outreach}
+
+%% Resumo
+\begin{Abstract}[brazilian]
+Este relatório apresenta as atividades realizadas durante o estágio de pós-doutorado, entre agosto de 2026 e julho de 2027, no âmbito do Novo Arranjo de Pesquisa e Inovação em Robótica, o NAPI Robótica, apoiado pela Fundação Araucária.
+O trabalho foi conduzido a partir do Laboratório de Robótica e Computação Aplicadas do Instituto Federal do Paraná, em Pinhais, e se apoiou em três frentes: formação de professores, desenvolvimento de kits educacionais de baixo custo e organização de eventos.
+Em parceria com a Secretaria Municipal de Educação de Pinhais, foi aperfeiçoado um robô didático baseado em Arduino, com estrutura impressa em 3D, e foram capacitados 35 professores e 20 estagiários da rede municipal.
+Essa formação preparou as equipes que se apresentaram na II Mostra de Robótica de Pinhais, que reuniu 12 equipes de 8 escolas e mais de 300 crianças.
+No período, também foram orientados três bolsistas de iniciação científica, um deles do ensino técnico, e foi realizada a coorientação de uma dissertação de mestrado voltada ao ensino de robótica para estudantes com altas habilidades.
+Os resultados foram apresentados em três trabalhos no Workshop on Brazilian Robotics, realizado durante a Conferência Brasileira de Robótica de 2026.
+\end{Abstract}
+\begin{Abstract}[english]
+This report describes the activities carried out during a postdoctoral appointment from August 2026 to July 2027 within the Robotics Research and Innovation Arrangement (NAPI Robótica), funded by the Araucária Foundation.
+The work was based at the Applied Robotics and Computation Laboratory of the Federal Institute of Paraná, Pinhais campus, and followed three lines: teacher training, development of low-cost educational kits, and event organization.
+In partnership with the Pinhais Municipal Department of Education, an Arduino-based educational robot with a 3D-printed frame was improved, and 35 teachers and 20 interns from the municipal school network were trained.
+This training prepared the teams that took part in the Second Pinhais Robotics Exhibition, which gathered 12 teams from 8 schools and more than 300 children.
+During the period, three undergraduate and high school research students were supervised, and a master's thesis on robotics education for gifted students was co-supervised.
+The results were presented in three papers at the Workshop on Brazilian Robotics, held during the 2026 Brazilian Conference on Robotics.
+\end{Abstract}
+
+\BoldCaption
+
+\addbibresource{relatorio-posdoc.bib}
+
+\begin{document}
+
+\section{Introdução}%
+\label{sect:intro}
+
+Este relatório reúne as atividades que desenvolvi no estágio de pós-doutorado realizado entre agosto de 2026 e julho de 2027, vinculado ao Novo Arranjo de Pesquisa e Inovação em Robótica (NAPI Robótica), programa da Fundação Araucária coordenado pelo professor André Schneider de Oliveira, da Universidade Tecnológica Federal do Paraná (UTFPR), junto ao Programa de Pós-Graduação em Engenharia Elétrica e Informática Industrial (CPGEI).
+Sou docente do Instituto Federal do Paraná (IFPR), Campus Pinhais, e pesquisador do Laboratório de Robótica e Computação Aplicadas (LaRCA), onde as ações descritas aqui foram planejadas e executadas.
+Parte das atividades relatadas, como a II Mostra de Robótica de Pinhais e a participação na CROS 2026, aconteceu no primeiro semestre de 2026 e foi incluída por integrar o mesmo projeto apresentado ao NAPI Robótica. Resultados do trabalho também foram publicados no 17 Workshop de Robótica em Educação (WRE).
+
+O projeto se organizou em três frentes: formação de professores, desenvolvimento de kits educacionais e organização de eventos.
+Na execução, elas acabaram funcionando como um ciclo.
+Os kits foram desenhados para caber no tempo curto das formações; as formações prepararam as equipes que se apresentaram na Mostra de Robótica; e a avaliação feita com os professores depois do evento voltou para ajustar o kit e a metodologia.
+Junto a esse ciclo estão a orientação de dois bolsistas de iniciação científica, a coorientação de uma dissertação de mestrado e a publicação de um trabalho no Workshop on Brazilian Robotics (WBR 2026), evento realizado durante a Conferência Brasileira de Robótica (CROS 2026) e um trabalho no Workshop de Robótica em Educação (WRE). Além de representar e apresentar os trabalhos do NAPI e do LASER (laboratório da UTFPR). 
+
+O texto segue a ordem dessas frentes.
+A \Cref{sect:contexto} situa o NAPI Robótica e o LaRCA.
+A \Cref{sect:atividades} descreve o desenvolvimento dos kits, as formações, a organização da Mostra e a participação em eventos.
+A \Cref{sect:orientacoes} trata da coorientação e das orientações, a \Cref{sect:producao} lista a produção técnica e científica, e a \Cref{sect:concl} traz as considerações finais.
+
+\section{Contexto do trabalho}%
+\label{sect:contexto}
+
+O NAPI Robótica reúne os principais grupos de pesquisa em robótica do Paraná em uma rede apoiada pela Fundação Araucária, com o objetivo de aproximar pesquisa, inovação e transferência de tecnologia.
+No caso do grupo do IFPR Pinhais, a participação na rede se concentrou na robótica educacional, área em que o campus já acumulava experiência com escolas públicas da região.
+
+O LaRCA foi criado em 2022 e está ligado ao Grupo de Pesquisa em Robótica Aplicada e Educacional (GPRAE).
+O laboratório faz parte da Plataforma Nacional de Infraestrutura de Pesquisa do Ministério da Ciência, Tecnologia e Inovação \cite{PNIPE2026} e conta com impressoras 3D, máquina de corte a laser, bancadas de eletrônica, uma estação de processamento de imagens com duas GPUs, servidor, óculos de realidade virtual, pequenos robôs móveis e drones.
+Como o campus de Pinhais não oferece mestrado nem doutorado, os projetos do laboratório são tocados com estudantes do ensino técnico e da graduação em Ciência da Computação, o que dá ao trabalho de pesquisa um papel formativo bastante direto.
+
+A parceria com a Secretaria Municipal de Educação (SME) de Pinhais começou em 2021, por meio de um termo de convênio, com a proposta de levar robótica baseada em Arduino às escolas de Ensino Fundamental~I da rede.
+Desde então, o projeto recebeu apoio dos editais 01/2021 e 88/2022 da SETEC/MEC e de duas chamadas do CNPq para feiras de ciências e mostras científicas, que financiaram as duas edições da Mostra de Robótica de Pinhais \cite{Cantieri2026Relato}.
+O pós-doutorado deu continuidade a essa parceria e a inseriu na rede estadual do NAPI.
+
+\section{Atividades desenvolvidas}%
+\label{sect:atividades}
+
+\subsection{Desenvolvimento dos kits de robótica}%
+\label{ssect:kits}
+
+Plataformas comerciais de robótica educacional custam caro para uma rede municipal, e por isso o projeto adotou o Arduino como base técnica.
+O robô didático usa uma placa Arduino Uno, uma ponte H dupla e dois motores DC com redução integrada.
+Sobre essa base foram acrescentados quatro LEDs, dois micro servomotores de 180 graus, um \textit{buzzer} e um \textit{power bank} com recarga USB para alimentação.
+Essa configuração mínima saiu da análise das atividades que os professores fariam em sala, buscando um nível de complexidade que permitisse a eles e aos estudantes dominar a programação do robô em poucos encontros.
+
+A primeira versão do robô tinha como estrutura dois CDs comuns, com os componentes fixados por cola quente (\Cref{phot:robos}a).
+A escolha combinava com o tema da primeira Mostra, voltado à preservação ambiental e ao reaproveitamento de materiais, e permitia que qualquer escola montasse o robô sem depender de impressora 3D ou corte a laser.
+Durante o pós-doutorado, trabalhei na segunda versão, preparada para a II Mostra.
+Os CDs deram lugar a uma estrutura impressa em 3D e a cola quente foi substituída por parafusos, mantendo os mesmos componentes eletrônicos, motores e alimentação (\Cref{phot:robos}b).
+As peças foram impressas em PET-G, mais resistente, mas o modelo também pode ser impresso em PLA ou ABS.
+Na impressora Bambu Lab A1, cada kit levou cerca de 40 minutos, e um quilo de filamento rendeu 37 kits.
+A impressão ficou a cargo do IFPR, embora a SME e algumas escolas tenham impressoras próprias para repor peças. Uma terceira versão está em desenvolvimento para uso com outras placas eletrônicas como ESP32 ou Microbit.
+
+\begin{photograph}[!htbp]
+\SetCaptionWidth{0.85\linewidth}
+\caption{Versões do robô educacional: (a)~estrutura com CDs reaproveitados e (b)~estrutura impressa em 3D}%
+\label{phot:robos}
+\includegraphics[width = \CaptionWidth]{robos-versoes}
+\SourceOrNote{acervo do LaRCA (2026)}
+\end{photograph}
+
+As duas versões convivem de propósito.
+O professor pode escolher a forma de construção conforme o material disponível, e a plataforma pode evoluir para outros níveis de ensino sem trocar a eletrônica.
+Para acompanhar o robô, a equipe preparou um conjunto de cartões de programação baseados na programação em blocos do Tinkercad, que servem de roteiro para as atividades em sala.
+A \Cref{phot:prototipos} mostra o lote de protótipos montado para as capacitações.
+
+\begin{photograph}[!htbp]
+\SetCaptionWidth{0.4\linewidth}
+\caption{Protótipos montados para as capacitações}%
+\label{phot:prototipos}
+\includegraphics[width = \CaptionWidth]{prototipos}
+\SourceOrNote{acervo do autor (2026)}
+\end{photograph}
+
+\subsection{Formação de professores, estagiários e estudantes}%
+\label{ssect:formacao}
+
+A formação partiu de algumas condições definidas com a SME nos primeiros anos da parceria.
+O grupo de professores que trabalha com robótica muda bastante de um ano para outro, então a formação precisa ser repetida e precisa ser curta.
+O objetivo não é formar programadores, e sim dar ao professor uma base para usar a robótica como ferramenta pedagógica.
+Cada escola da rede conta com um estagiário da área de computação, que também precisa ser preparado, e os estudantes trabalham com os kits tendo como meta a apresentação em um evento municipal.
+
+Os estagiários passaram por dois encontros de quatro horas, nos quais conheceram os kits e aprenderam a montá-los e programá-los.
+Os professores tiveram quatro encontros semanais de quatro horas, à noite, e a SME aceitou converter essas horas em banco de horas, o que ajudou bastante na adesão.
+O primeiro encontro apresentou o Tinkercad, a placa Arduino Uno e a IDE de programação, com a montagem de um circuito que pisca um LED a partir de um botão.
+No segundo, os participantes montaram uma lixeira automática com um servomotor e um sensor infravermelho.
+O terceiro e o quarto foram dedicados ao robô de duas rodas: montagem com materiais alternativos, programação dos movimentos e testes para o desafio de coreografia.
+Em todas as etapas, o circuito era primeiro simulado no Tinkercad e só depois compilado na IDE do Arduino e montado fisicamente.
+
+Em 2026 participaram 35 professores e 20 estagiários, contra 25 professores e 20 estagiários na edição de 2024.
+Cerca de 30\% dos professores já tinham feito a formação anterior, e isso apareceu na facilidade com que lidaram com as ferramentas e com a programação do robô.
+Com os estudantes, a dinâmica mudou em relação a 2024.
+Naquele ano, turmas inteiras foram formadas, cerca de 200 estudantes ao longo de dois meses, e só depois as equipes foram montadas.
+Em 2026, por causa do prazo legal para uso dos recursos do CNPq, a SME preferiu montar primeiro as equipes e capacitar apenas os estudantes que iam competir, mantendo o mesmo roteiro.
+
+A presença dos estagiários nas escolas fez diferença.
+Eles trabalham 30 horas por semana e vêm da área de tecnologia, então o professor que não tem tanta familiaridade com eletrônica e programação encontra ali um apoio técnico permanente e pode se concentrar no uso pedagógico do robô.
+A \Cref{phot:treinamento} mostra momentos das capacitações, realizadas em 2026 nos laboratórios de informática, com professores e estudantes da rede municipal.
+
+\begin{photograph}[!htbp]
+\SetCaptionWidth{0.6\linewidth}
+\caption{Capacitação de professores e estudantes da rede municipal de Pinhais}%
+\label{phot:treinamento}
+\includegraphics[width = \CaptionWidth]{treinamento}
+\SourceOrNote{acervo do autor (2026)}
+\end{photograph}
+
+\subsection{Organização da II Mostra de Robótica de Pinhais}%
+\label{ssect:mostra}
+
+A Mostra de Robótica foi pensada como o ponto de chegada das formações, um momento em que estudantes e professores mostram à comunidade o que construíram.
+O evento é voltado exclusivamente às escolas públicas do município, e cada edição tem um tema que orienta os desafios.
+
+A primeira edição aconteceu entre 11 e 14 de novembro de 2024, no Centro de Formação dos Profissionais de Educação de Pinhais (CENFORPE), dentro da I Semana de Ciência, Tecnologia e Inovação de Pinhais, financiada pela Chamada CNPq/MCTI nº 02/2023.
+O tema foi a conservação ambiental no contexto dos Objetivos de Desenvolvimento Sustentável.
+Oito equipes apresentaram uma lixeira automática e uma coreografia com o robô, e a SME organizou a visita das 24 escolas municipais, com público estimado em 500 estudantes.
+
+A segunda edição, que ajudei a organizar junto com a Prefeitura de Pinhais, foi financiada pela Chamada CNPq\slash FNDCT\slash MCTI\slash MEC\slash CAPES nº 37/2024 e aconteceu em 19 de junho de 2026, no auditório principal do CENFORPE.
+Participaram 12 equipes de 8 escolas, com mais de 300 crianças na plateia.
+O tema foi Diversidade Cultural e Povos Originários do Brasil, em linha com o edital.
+Como na primeira edição, cada equipe criou uma coreografia e as alegorias para si e para o robô.
+O segundo desafio foi diferente: os estudantes programaram no \textit{buzzer} do robô uma música típica da cultura que escolheram representar.
+Na capacitação, aprenderam a operar o \textit{buzzer} e as notas da escala dó-ré-mi, e foram orientados a usar o ChatGPT, com instruções bem formuladas, apenas para descobrir as notas e compor as músicas.
+Para responder aos desafios, as equipes tiveram de pesquisar as culturas que iam representar, o que trouxe conteúdos de outras disciplinas para dentro da atividade.
+
+O que mais marcou esta edição foi a participação de três equipes de estudantes atendidos pela educação especial.
+Uma delas, formada por estudantes com deficiência motora severa, adaptou a coreografia às condições de cada um, com um dos professores conduzindo a cadeira de rodas de um estudante com paralisia cerebral e dançando junto com o grupo.
+A cena mostrou na prática que a proposta funciona como ferramenta de inclusão, mesmo em situações bem mais complexas do que as previstas no desenho original do projeto.
+A \Cref{phot:mostra} reúne imagens do evento e de alguns robôs construídos pelas equipes.
+
+\begin{photograph}[!htbp]
+\SetCaptionWidth{0.62\linewidth}
+\caption{II Mostra de Robótica de Pinhais: apresentações no auditório do CENFORPE, público e robôs construídos pelas equipes}%
+\label{phot:mostra}
+\includegraphics[width = \CaptionWidth]{ii-mostra}
+\SourceOrNote{acervo do autor (2026)}
+\end{photograph}
+
+Ao fim de cada edição, a equipe do IFPR se reuniu com os professores para avaliar o trabalho.
+Eles contaram as dificuldades que tiveram para repassar o que aprenderam e como prepararam as equipes.
+A avaliação foi de que o nível técnico exigido estava adequado, mas todos pediram mais encontros, para ganhar segurança no uso das ferramentas.
+Como o tempo de formação é limitado pela carga horária docente, a proposta que saiu dessa conversa foi criar uma etapa em ambiente virtual, com videoaulas cursadas antes da formação presencial.
+Essa proposta está na origem do plano de trabalho de uma das bolsistas (\Cref{ssect:bolsistas}).
+Para 2027, está prevista uma terceira edição aberta também a escolas de municípios vizinhos.
+
+\subsection{Participação em eventos e interação com a sociedade}%
+\label{ssect:eventos}
+
+Participei da CROS 2026, em João Pessoa (PB), onde fiz as apresentações sobre o NAPI Robótica, sobre o LaRCA do IFPR e sobre o Laboratório Avançado de Sistemas Embarcados e Robótica (LASER) da UTFPR, ligadas aos trabalhos submetidos ao Workshop on Brazilian Robotics (\Cref{phot:cros}).
+O relato da parceria com a Prefeitura de Pinhais também integra a produção do período.
+Apresentar o NAPI ao lado dos dois laboratórios ajudou a mostrar a rede como ela funciona de fato, reunindo grupos de instituições diferentes em torno de projetos comuns.
+A conferência foi também a ocasião de acompanhar as reuniões da Sociedade Brasileira de Robótica (SBR), o que ajudou a situar o trabalho do grupo de Pinhais no conjunto da pesquisa em robótica feita no país.
+
+\begin{photograph}[!htbp]
+\SetCaptionWidth{0.9\linewidth}
+\caption{Participação na CROS 2026: apresentações (a)~do NAPI Robótica, (b)~do LaRCA/IFPR e (c)~do LASER/UTFPR, e (d)~espaço da conferência}%
+\label{phot:cros}
+\begin{tabular}{@{}cc@{}}
+\includegraphics[height = 4.4cm]{cros-2} &
+\includegraphics[height = 4.4cm]{cros-1} \\
+\textbf{(a)} & \textbf{(b)} \\[2mm]
+\includegraphics[height = 4.4cm]{cros-4} &
+\includegraphics[height = 4.4cm]{cros-3} \\
+\textbf{(c)} & \textbf{(d)}
+\end{tabular}
+\SourceOrNote{acervo do autor (2026)}
+\end{photograph}
+
+\begin{photograph}[!htbp]
+\SetCaptionWidth{0.35\linewidth}
+\caption{Apresentação do NAPI no WBR/CROS 2026}%
+\label{phot:feira}
+\includegraphics[width = \CaptionWidth]{feira-napis}
+\SourceOrNote{acervo do autor (2026)}
+\end{photograph}
+
+
+Participei ainda da Feira de NAPIs da Fundação Araucária, apresentando as ações do projeto ao lado dos demais arranjos do estado.
+
+
+Fora do meio acadêmico, a interação mais constante foi com a Secretaria Municipal de Educação de Pinhais.
+Ao longo do período, participei das reuniões para planejar as capacitações, definir o tema e o formato da Mostra e ajustar o cronograma aos prazos do financiamento.
+Foi nesse diálogo que surgiram decisões como a de capacitar apenas as equipes em 2026 e a proposta de abrir a próxima edição a outros municípios.
+
+\section{Orientações e coorientação}%
+\label{sect:orientacoes}
+
+\subsection{Coorientação de mestrado}%
+\label{ssect:coorientacao}
+
+Durante o pós-doutorado, atuei como coorientador da mestranda Aline Queiroz, do Programa de Pós-Graduação em Engenharia Elétrica e Informática Industrial (CPGEI) da UTFPR, Campus Curitiba, orientada pelo professor André Schneider de Oliveira. A proposta do trabalho era desenvolver um produto para o ensino de robótica a estudantes
+com altas habilidades, partindo de um kit que já estava em desenvolvimento.
+O tema dialoga diretamente com o restante do projeto. O kit usado em Pinhais foi desenhado para que professores e crianças dominassem a programação em poucos encontros, o que é adequado para a rede como um todo, mas tende a ficar aquém do que pede um estudante com altas habilidades. Esse público precisa de atividades de
+enriquecimento com desafios progressivos e espaço para aprofundar o conteúdo no próprio ritmo.
+Ao longo do período, a Aline elaborou relatórios técnicos e fez um levantamento do estado da arte sobre os efeitos da robótica educacional em pessoas com altas habilidades, com transtorno do espectro autista (TEA) e com outras necessidades educacionais específicas. Ela também preparou e apresentou seminários sobre os
+temas estudados. No decorrer do mestrado, porém, optou por trancar a matrícula por motivos profissionais, o que interrompeu o andamento do trabalho. O levantamento bibliográfico e os relatórios produzidos continuam disponíveis para o grupo e podem servir de ponto de partida caso o trabalho seja retomado.
+
+
+\subsection{Orientação de bolsistas do NAPI Robótica}%
+\label{ssect:bolsistas}
+
+Oriento três bolsistas vinculados ao NAPI Robótica, dois de iniciação científica, do curso de Bacharelado em Ciência da Computação do IFPR Pinhais, e uma de iniciação científica júnior, do Técnico Integrado em Alimentos (\Cref{tab:bolsistas}).
+Os três planos de trabalho têm duração de 12 meses e terminam com a aplicação dos resultados em oficinas ou campeonatos e com a redação do relatório final.
+
+\begin{table}[!htbp]
+\SetCaptionWidth{\linewidth}
+\caption{Bolsistas orientados no NAPI Robótica}%
+\label{tab:bolsistas}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{2.6cm}X@{}}
+\toprule%
+\textbf{Bolsista} & \textbf{Modalidade e curso} & \textbf{Vigência} & \textbf{Tema do plano de trabalho} \\ \midrule%
+Gabriel Marques Wirgues & IC, Ciência da Computação & 01/07/2026 a 30/06/2027 & Plataforma didática de robótica e IA avançada: hardware e firmware \\ \midrule%
+Maria Luiza Espigiorin de Oliveira & IC, Ciência da Computação & 01/11/2026 a 31/10/2027 & Plataformas digitais para robótica educacional \\ \midrule%
+Laura Evangelista Scherer & IC Júnior, Técnico Integrado em Alimentos & 01/07/2026 a 30/06/2027 & Tutoriais e modelos de robôs para o Ensino Fundamental~I \\ \bottomrule%
+\end{tabularx}
+\SourceOrNote{planos de trabalho dos bolsistas (2026)}
+\end{table}
+
+O plano do Gabriel trata da evolução do hardware.
+Ele começa pelo projeto do hardware de uma plataforma didática voltada a robótica e inteligência artificial em nível mais avançado, passa pelo desenvolvimento do firmware, pela integração e pelos ensaios em laboratório, e termina com a aplicação e validação da plataforma em oficinas de ensino.
+É o caminho natural para quem já domina o robô básico e quer avançar.
+
+O plano da Luiza responde à demanda que apareceu nas avaliações com os professores.
+Depois de um estudo sobre o uso de plataformas digitais na robótica educacional, ela vai desenvolver essas plataformas, produzir o conteúdo e cuidar da prototipação e do design do material, que será validado em oficinas.
+O resultado deve servir de base para a etapa virtual que antecede a formação presencial, liberando os encontros para a prática.
+
+O plano da Laura olha para os estudantes mais novos.
+Ela estuda programação para Arduino, ESP32 e micro:bit e prepara tutoriais para alunos do Ensino Fundamental~I.
+Em seguida, propõe modelos de robôs para campeonatos nas modalidades artística, seguidor de linha e sumô, valida esses modelos em competições existentes e ajuda a treinar equipes do ensino fundamental.
+O fato de ser uma estudante do curso de Alimentos, sem formação prévia na área, também é um bom teste para a clareza dos materiais que ela mesma está produzindo.
+
+
+\section{Produção técnica e científica}%
+\label{sect:producao}
+
+Três trabalhos foram aceitos para o Workshop on Brazilian Robotics (WBR 2026), realizado durante a CROS 2026, e aguardam publicação nos anais.
+
+O primeiro, intitulado \textit{NAPI Robotics: A Statewide Collaborative Network for Advancing Robotics Research, Innovation, and Technology Transfer in Paraná, Brazil} \cite{NAPI2026}, apresenta o NAPI Robótica como uma rede colaborativa de abrangência estadual voltada a pesquisa, inovação e transferência de tecnologia em robótica no Paraná.
+
+O segundo descreve o LaRCA \cite{Cantieri2026LaRCA}.
+O artigo apresenta a infraestrutura do laboratório e os principais projetos aplicados desenvolvidos com empresas e instituições públicas: um sistema com drone e câmeras RGB e térmica para localizar vítimas de afogamento, criado a partir de uma demanda do Grupamento de Operações de Socorro Tático do Corpo de Bombeiros do Paraná; um drone autônomo para inspeção de torres de transmissão; o aplicativo e o \textit{hardware} de Internet das Coisas para as estações de bicicletas compartilhadas da empresa Bike Fácil, em projeto de subvenção da FINEP; o robô de serviço RAS, construído por estudantes do técnico sobre a base de um Robotino que estava inoperante; o projeto de robótica nas escolas de Pinhais; um sistema de telemedicina com inteligência artificial para triagem de lesões nas vias aéreas superiores, em parceria com a startup GoScope; e um dispositivo vibrotátil para atletas surdos e cegos de caratê.
+Em todos eles, a participação de estudantes do técnico e da graduação aparece como parte central do trabalho.
+
+O terceiro é o relato da parceria entre a Prefeitura de Pinhais e o IFPR \cite{Cantieri2026Relato}, escrito em coautoria com a Secretaria Municipal de Educação.
+O texto reconstrói a história do projeto desde 2021, descreve as duas versões do robô e o roteiro de formação, apresenta as duas edições da Mostra e discute os resultados à luz da literatura sobre formação docente.
+
+
+A \Cref{tab:producao} resume a produção do período, nas categorias usadas pelo NAPI Robótica.
+
+\begin{table}[!htbp]
+\SetCaptionWidth{0.85\linewidth}
+\caption{Síntese da produção técnica e científica}%
+\label{tab:producao}
+\begin{tabularx}{\CaptionWidth}{@{}XY@{}}
+\toprule%
+\multicolumn{1}{@{}l}{\textbf{Tipo de produção}} & \textbf{Quantidade} \\ \midrule%
+Produto tecnológico (robô educacional) & 1 \\
+Material didático ou instrucional (cartões de programação) & 1 \\
+Organização de evento (II Mostra de Robótica de Pinhais) & 1 \\
+Trabalhos em anais de eventos nacionais & 3 \\ \bottomrule%
+\end{tabularx}
+\SourceOrNote{autoria própria (2026)}
+\end{table}
+
+\section{Considerações finais}%
+\label{sect:concl}
+
+O período do pós-doutorado consolidou um modelo de robótica educacional que já vinha sendo construído com a rede municipal de Pinhais e o levou para dentro de uma rede estadual de pesquisa.
+O que se aprendeu nesse percurso é que o kit, por si só, resolve pouco.
+O resultado veio da combinação de um robô barato e fácil de reproduzir, uma formação curta e prática, o apoio permanente dos estagiários nas escolas e um evento que dá às equipes um objetivo concreto.
+Todas as equipes que se apresentaram nas duas edições da Mostra conseguiram cumprir os desafios, e a participação de estudantes da educação especial em 2026 mostrou um alcance que o projeto não tinha previsto.
+
+A principal limitação continua sendo o tempo de formação dos professores, e os próximos passos partem dela.
+A etapa virtual em desenvolvimento pela bolsista Luiza deve ampliar a formação sem exigir mais horas presenciais.
+A plataforma do Gabriel e os modelos de competição da Laura abrem caminhos para quem quer ir além do robô básico, e o produto voltado a estudantes com altas habilidades, tema da coorientação, estende a mesma lógica a um público com necessidades próprias.
+A terceira edição da Mostra, prevista para 2027 e aberta a municípios vizinhos, será a oportunidade de testar esse conjunto em uma escala maior.
+
+\begin{InfoSection}{Agradecimentos}
+Agradeço à Fundação Araucária e ao NAPI Robótica pelo apoio ao projeto e às bolsas, ao CNPq pelo financiamento das Mostras de Robótica, ao IFPR e à UTFPR pela estrutura, e à Secretaria Municipal de Educação de Pinhais pela parceria.
+Agradeço também aos colegas do LaRCA, Álvaro Rogério Cantieri, Marlon de Oliveira Vaz e Celso Luiz Buiar, e a Márcia da Luz Correia, da SME de Pinhais.
+\end{InfoSection}
+
+\printbibliography
+
+\end{document}
